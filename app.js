@@ -17,41 +17,44 @@ function mapsUrl([origin, destination, waypoints]) {
   return `https://www.google.com/maps/dir/?${q}`;
 }
 
-// 里程表：指針指向到當天為止累積開了多少
-function dial(n) {
-  const sum = DAYS.slice(0, n).reduce((t, d) => t + d.mi, 0);
-  const ticks = Array.from({ length: 11 }, (_, i) => `<path d="M100 22v${i % 5 ? 9 : 16}" transform="rotate(${-120 + i * 24} 100 100)"/>`).join("");
-  return `<svg class="dial" viewBox="0 0 200 200" role="img" aria-label="累積 ${fmt(sum)} 英里">
-    <circle cx="100" cy="100" r="94" fill="#fff" stroke="#d5dee3" stroke-width="6"/>
-    <g stroke="#9fb0ba" stroke-width="4" stroke-linecap="round">${ticks}</g>
-    <path d="M97 112 100 34l3 78z" fill="#d08f84" transform="rotate(${-120 + (sum / total) * 240} 100 100)"/><circle cx="100" cy="100" r="8" fill="#9fb0ba"/>
-    <text class="num" x="100" y="150" text-anchor="middle" font-size="36" fill="#3d4a52">${fmt(sum)}</text>
-    <text x="100" y="172" text-anchor="middle" font-size="15" fill="#5a6870">累積英里</text></svg>`;
+// 小里程表：指針指向到當天為止累積開了多少
+function dial(sum) {
+  const ticks = Array.from({ length: 7 }, (_, i) => `<path d="M50 12v9" transform="rotate(${-120 + i * 40} 50 50)"/>`).join("");
+  return `<svg class="dial" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="46"/>${ticks}
+    <path class="needle" d="M47 54 50 18l3 36z" transform="rotate(${-120 + (sum / total) * 240} 50 50)"/><circle class="hub" cx="50" cy="50" r="6"/></svg>`;
 }
 
 function dayHtml(n) {
   const d = DAYS[n - 1];
-  const drive = d.mi
-    ? `${d.from}到${d.to}，約 ${d.mi} 英里（${fmt(d.mi * KM)} 公里），開車 ${d.hrs} 小時`
-    : "今天不開車，在市區散步";
+  const sum = DAYS.slice(0, n).reduce((t, x) => t + x.mi, 0);
+  const stats = d.mi ? `<dl class="stats">
+      <div><dt>里程</dt><dd><b class="num">${d.mi}</b> 英里<small>${fmt(d.mi * KM)} 公里</small></dd></div>
+      <div><dt>車程</dt><dd><b class="num">${d.hrs}</b> 小時<small>不含停留</small></dd></div>
+      <div class="sum"><dt>累積</dt><dd><b class="num">${fmt(sum)}</b> 英里</dd>${dial(sum)}</div>
+    </dl>` : "";
   return `<article class="day" id="day-${n}" aria-labelledby="t-${n}">
-    <div class="day-side"><svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="94" fill="#fff" stroke="#d5dee3" stroke-width="6"/>
-      <g transform="translate(34 40.6) scale(.66)" stroke="#66757e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${STICKERS[n - 1]}</g></svg>${dial(n)}</div>
-    <div class="day-head">
+    <header class="day-card">
       <p class="day-no">第 <span class="num">${n}</span> 天 <span class="day-state">${STATES.find((s) => s.days.includes(n)).name}</span> <time class="day-date" data-day="${n}"></time></p>
-      <h3 id="t-${n}">${d.title}</h3>
-      <p class="drive">${drive}</p>
-    </div>
+      <h3 id="t-${n}">${d.title.replace("，", "，<wbr>")}</h3>
+      <p class="drive">${d.mi ? `${d.from}到${d.to}` : "今天不開車，在市區散步"}</p>
+      <svg class="art" viewBox="-4 -4 208 188" aria-hidden="true"><g stroke="#66757e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${STICKERS[n - 1]}</g></svg>
+    </header>
+    ${stats}
     <div class="day-body">
-      <ul class="stops">${d.stops.map(([zh, en, why]) => `<li><b>${zh}</b> <span lang="en">${en}</span><p>${why}</p></li>`).join("")}</ul>
-      <dl class="eat-stay"><div><dt>吃</dt><dd>${d.eat}</dd></div><div><dt>住</dt><dd>${d.stay}</dd></div></dl>
-      <p class="tip">${d.tip}</p>
-      ${d.route ? `<a class="btn small" href="${mapsUrl(d.route)}" target="_blank" rel="noopener" aria-label="用 Google 地圖開啟第 ${n} 天路線">開啟 Google 地圖</a>` : ""}
+      <ol class="stops">${d.stops.map(([zh, en, why]) => `<li><h4>${zh}</h4><span lang="en">${en}</span><p>${why}</p></li>`).join("")}</ol>
+      <div class="day-more">
+        <dl class="eat-stay">
+          <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M11 3v7a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 8h3"/></svg>吃</dt><dd>${d.eat}</dd></div>
+          <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V6M3 16h18v3M21 16v-3a3 3 0 0 0-3-3h-7v6M7 12.5a1.8 1.8 0 1 0 0-3.600 1.800 1.800 0 0 0 0 3.600z"/></svg>住</dt><dd>${d.stay}</dd></div>
+        </dl>
+        <p class="tip">${d.tip}</p>
+        ${d.route ? `<a class="btn" href="${mapsUrl(d.route)}" target="_blank" rel="noopener" aria-label="用 Google 地圖開啟第 ${n} 天路線">開啟 Google 地圖</a>` : ""}
+      </div>
     </div>
   </article>`;
 }
 
-$("#states").innerHTML = STATES.map((s) => `<section class="state" style="--band:${s.color}">
+$("#states").innerHTML = STATES.map((s) => `<section class="state" style="--band:${s.color};--deep:${s.deep}">
   <h2>${s.name} <span lang="en">${s.en}</span></h2>${s.days.map(dayHtml).join("")}</section>`).join("");
 
 /* 天數列 */

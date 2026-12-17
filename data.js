@@ -1,13 +1,13 @@
 // 行程資料：要改行程，改這個檔案就好。
 // mi = 當日估計英里；pin = 地圖座標與標籤位置；route = Google 地圖導航點（中途點最多 3 個，手機才能全部顯示）
 const STATES = [
-  { name: "伊利諾州", en: "Illinois", color: "#f1f5ee", days: [1, 2] },
-  { name: "密蘇里州", en: "Missouri", color: "#edf4f3", days: [3, 4] },
-  { name: "堪薩斯州和奧克拉荷馬州", en: "Kansas & Oklahoma", color: "#f7f1ec", days: [5, 6] },
-  { name: "德州", en: "Texas", color: "#f7f4e9", days: [7] },
-  { name: "新墨西哥州", en: "New Mexico", color: "#f6f0f1", days: [8, 9, 10] },
-  { name: "亞利桑那州", en: "Arizona", color: "#f7efe8", days: [11, 12, 13] },
-  { name: "加州", en: "California", color: "#ecf3f7", days: [14] },
+  { name: "伊利諾州", en: "Illinois", color: "#f1f5ee", deep: "#dce8d2", days: [1, 2] },
+  { name: "密蘇里州", en: "Missouri", color: "#edf4f3", deep: "#cfe4df", days: [3, 4] },
+  { name: "堪薩斯州和奧克拉荷馬州", en: "Kansas & Oklahoma", color: "#f7f1ec", deep: "#f3decf", days: [5, 6] },
+  { name: "德州", en: "Texas", color: "#f7f4e9", deep: "#f3e7bb", days: [7] },
+  { name: "新墨西哥州", en: "New Mexico", color: "#f6f0f1", deep: "#f0d8de", days: [8, 9, 10] },
+  { name: "亞利桑那州", en: "Arizona", color: "#f7efe8", deep: "#f5d9c2", days: [11, 12, 13] },
+  { name: "加州", en: "California", color: "#ecf3f7", deep: "#cbe2ee", days: [14] },
 ];
 
 const DAYS = [
