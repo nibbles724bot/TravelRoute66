@@ -24,6 +24,16 @@ function dial(sum) {
     <path class="needle" d="M47 54 50 18l3 36z" transform="rotate(${-120 + (sum / total) * 240} 50 50)"/><circle class="hub" cx="50" cy="50" r="6"/></svg>`;
 }
 
+/* 照片和授權標示 */
+function photo(key, name, day) {
+  const [by, lic, page, cap] = PHOTOS[key];
+  const [, type, ver] = lic.match(/^CC (BY(?:-SA)?) ([\d.]+)/);
+  return {
+    img: `<img src="photos/${key}.jpg" width="840" height="560" alt="${cap || name}"${day > 1 ? ' loading="lazy"' : ""}>`,
+    credit: `<small>照片：${cap ? `${cap}，` : ""}<a href="${page}" target="_blank" rel="noopener">${by}</a>，<a href="https://creativecommons.org/licenses/${type.toLowerCase()}/${ver}/" target="_blank" rel="noopener">${lic}</a></small>`,
+  };
+}
+
 function dayHtml(n) {
   const d = DAYS[n - 1];
   const sum = DAYS.slice(0, n).reduce((t, x) => t + x.mi, 0);
@@ -41,7 +51,7 @@ function dayHtml(n) {
     </header>
     ${stats}
     <div class="day-body">
-      <ol class="stops">${d.stops.map(([zh, en, why]) => `<li><h4>${zh}</h4><span lang="en">${en}</span><p>${why}</p></li>`).join("")}</ol>
+      <ol class="stops">${d.stops.map(([zh, en, why], i) => { const p = photo(`${n}-${i + 1}`, zh, n); return `<li>${p.img}<div class="stop"><h4>${zh}</h4><span lang="en">${en}</span><p>${why}</p>${p.credit}</div></li>`; }).join("")}</ol>
       <div class="day-more">
         <dl class="eat-stay">
           <div><dt><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3v7a2 2 0 0 0 2 2v9M5 3v5M9 3v5M11 3v7a2 2 0 0 1-2 2M17 21V3c-2 1-3 4-3 8h3"/></svg>吃</dt><dd>${d.eat}</dd></div>
@@ -108,7 +118,7 @@ function route() {
     onPageScroll();
     return;
   }
-  const view = day || hash === "#trip" ? "plan" : ["#alerts", "#prep"].includes(hash) ? hash.slice(1) : "home";
+  const view = day || hash === "#trip" ? "plan" : ["#budget", "#alerts", "#prep"].includes(hash) ? hash.slice(1) : "home";
   const wasPlan = document.body.dataset.view === "plan";
   document.body.dataset.view = view;
   document.querySelectorAll(".tabs a").forEach((a) => {
@@ -179,24 +189,47 @@ $("#alert-list").innerHTML = ALERTS.map((a) => `<li>
     <h4>${a.title}</h4><p>${a.what}</p><p class="todo"><b>怎麼走</b>${a.todo}</p></li>`).join("");
 $("#road-links").innerHTML = ROAD_LINKS.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`).join("");
 
-/* 油錢 */
-function gas() {
-  const [mpg, price, people] = ["#mpg", "#price", "#people"].map((s) => Number($(s).value));
-  if (!(mpg > 0 && price > 0 && people >= 1)) { $("#gas-out").textContent = "請把三格都填上大於 0 的數字。"; return; }
-  const cost = (total / mpg) * price;
-  $("#gas-out").innerHTML = `<span>每人 <b class="num">${fmt(cost / people)}</b> 美元</span><span>全程共 ${fmt(cost)} 美元</span>`;
+/* 預算 */
+const costForm = $("#cost");
+const num = (id) => Number(document.getElementById(id).value);
+function budget() {
+  const [people, air, mpg, price, rate] = ["people", "air", "mpg", "price", "rate"].map(num);
+  const level = Number(costForm.elements.level.value);
+  $("#level-note").textContent = BUDGET.notes[level];
+  if (!(people >= 1 && air >= 0 && mpg > 0 && price > 0 && rate > 0)) {
+    $("#cost-total").textContent = "請把每一格都填上大於 0 的數字。";
+    $("#cost-list").innerHTML = "";
+    return;
+  }
+  const rooms = Math.ceil(people / 2);
+  const B = BUDGET;
+  const rows = [
+    ["機票", air * people, `${people} 人，台北到芝加哥、洛杉磯回台北`],
+    ["住宿", B.room[level] * B.nights * rooms * rate, `${rooms} 間房 ${B.nights} 晚，每晚約 ${B.room[level]} 美元`],
+    ["餐飲", B.food[level] * 14 * people * rate, `每人每天約 ${B.food[level]} 美元`],
+    ["租車", (B.car[level] * B.carDays + B.oneWay) * rate, `${B.carDays} 天，含異地還車費約 ${B.oneWay} 美元`],
+    ["油錢", (total / mpg) * price * rate, `${fmt(total)} 英里，約 ${fmt((total / mpg) * price)} 美元`],
+    ["門票", (parkFee(people) + B.fun * people) * rate, `國家公園 ${parkFee(people)} 美元，其他景點每人約 ${B.fun} 美元`],
+    ["其他", B.misc * people * rate, "ESTA、網路、旅平險、停車、小費"],
+  ];
+  const sum = rows.reduce((t, x) => t + x[1], 0);
+  const top = Math.max(...rows.map((x) => x[1]));
+  const ntd = (n) => fmt(Math.round(n / 100) * 100);
+  $("#cost-total").innerHTML = `<span>每人約 <b class="num">${ntd(sum / people)}</b> 元</span><span>${people} 人共約 ${ntd(sum)} 元</span>`;
+  $("#cost-list").innerHTML = rows.map(([name, n, note]) => `<li><b>${name}</b><span class="amt">${ntd(n)} 元</span>
+    <i style="--w:${(n / top) * 100}%" aria-hidden="true"></i><small>${note}</small></li>`).join("");
 }
-$("#gas").addEventListener("input", gas);
-$("#gas").addEventListener("submit", (e) => e.preventDefault());
-$("#gas").addEventListener("click", (e) => {
+costForm.addEventListener("input", budget);
+costForm.addEventListener("submit", (e) => e.preventDefault());
+costForm.addEventListener("click", (e) => {
   const b = e.target.closest("[data-step]");
   if (!b) return;
   const i = document.getElementById(b.dataset.for);
   const next = Math.min(Math.max(Number(i.value) + Number(b.dataset.step), Number(i.min)), Number(i.max));
   i.value = Math.round(next * 10) / 10;
-  gas();
+  budget();
 });
-gas();
+budget();
 
 /* 行李 */
 let packed = [];

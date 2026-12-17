@@ -200,3 +200,18 @@ const ROAD_LINKS = [
   ["德州", "https://drivetexas.org/"], ["新墨西哥州", "https://nmroads.com/"],
   ["亞利桑那州", "https://www.az511.gov/"], ["加州", "https://quickmap.dot.ca.gov/"],
 ];
+
+// 預算假設。美元，三個數字依序是 省錢 / 舒適 / 享受
+const BUDGET = {
+  notes: ["平價汽車旅館，多吃簡餐和超市", "中價旅館，每天一餐好的", "市區精品旅館，想吃就吃"],
+  room: [95, 150, 240],     // 每間每晚，兩人一間
+  nights: 14,
+  food: [40, 65, 110],      // 每人每天
+  car: [55, 65, 95],        // 每天租金
+  carDays: 13,              // 第 2 天取車，第 14 天還車
+  oneWay: 500,              // 異地還車費
+  fun: 80,                  // 每人：大拱門、鐘乳石洞、博物館等
+  misc: 200,                // 每人：ESTA、網路、旅平險、停車、小費
+};
+// 國家公園：分開買，或一張非居民年票（一台車最多 4 人）
+const parkFee = (people) => Math.min(35 + 25 + 100 * people, 250);

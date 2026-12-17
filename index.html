@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=6">
+<link rel="stylesheet" href="styles.css?v=9">
 </head>
 <body data-view="home">
 <a class="skip" href="#trip">跳到每日行程</a>
@@ -98,6 +98,50 @@
 
 </div>
 
+<div class="view" id="budget">
+  <section class="wrap" aria-labelledby="budget-title">
+    <h2 id="budget-title">預算</h2>
+    <div class="prep-grid">
+      <form class="panel" id="cost">
+        <fieldset class="levels"><legend>想怎麼玩</legend>
+          <label><input type="radio" name="level" value="0"><span>省錢</span></label>
+          <label><input type="radio" name="level" value="1" checked><span>舒適</span></label>
+          <label><input type="radio" name="level" value="2"><span>享受</span></label>
+        </fieldset>
+        <p class="hint" id="level-note"></p>
+          <div class="field">
+            <label for="people">幾個人去</label>
+            <div class="stepper"><button type="button" data-step="-1" data-for="people" aria-label="幾個人去減少">−</button><input type="number" id="people" value="2" min="1" max="4" step="any" inputmode="numeric"><button type="button" data-step="1" data-for="people" aria-label="幾個人去增加">+</button></div>
+          </div>
+          <div class="field">
+            <label for="air">機票，每人台幣</label>
+            <div class="stepper"><button type="button" data-step="-1000" data-for="air" aria-label="機票，每人台幣減少">−</button><input type="number" id="air" value="50000" min="15000" max="200000" step="any" inputmode="numeric"><button type="button" data-step="1000" data-for="air" aria-label="機票，每人台幣增加">+</button></div>
+          </div>
+        <details class="more-set"><summary>調整油價和匯率</summary>
+          <div class="field">
+            <label for="mpg">每加侖可跑幾英里</label>
+            <div class="stepper"><button type="button" data-step="-1" data-for="mpg" aria-label="每加侖可跑幾英里減少">−</button><input type="number" id="mpg" value="30" min="5" max="150" step="any" inputmode="numeric"><button type="button" data-step="1" data-for="mpg" aria-label="每加侖可跑幾英里增加">+</button></div>
+          </div>
+          <div class="field">
+            <label for="price">每加侖油價，美元</label>
+            <div class="stepper"><button type="button" data-step="-0.1" data-for="price" aria-label="每加侖油價，美元減少">−</button><input type="number" id="price" value="3.4" min="0.5" max="15" step="any" inputmode="decimal"><button type="button" data-step="0.1" data-for="price" aria-label="每加侖油價，美元增加">+</button></div>
+          </div>
+          <div class="field">
+            <label for="rate">1 美元換台幣</label>
+            <div class="stepper"><button type="button" data-step="-0.5" data-for="rate" aria-label="1 美元換台幣減少">−</button><input type="number" id="rate" value="33" min="20" max="50" step="any" inputmode="decimal"><button type="button" data-step="0.5" data-for="rate" aria-label="1 美元換台幣增加">+</button></div>
+          </div>
+        </details>
+      </form>
+      <section class="panel" aria-labelledby="sum-title">
+        <h3 id="sum-title">14 天總花費</h3>
+        <output id="cost-total" for="people air mpg price rate"></output>
+        <ul class="cost-list" id="cost-list"></ul>
+      </section>
+    </div>
+    <p class="hint">機票參考<a href="https://flights.evaair.com/zh-tw/northamerica">長榮官網</a> 2027 年台北到芝加哥來回的經濟艙起價，約 47,000 到 49,000 元。這趟要從洛杉磯回台，請用「多個航段」查實際票價。油價參考 AAA 2026 年 12 月的全美平均。其他項目是估計值，匯率和房價都會變動，訂之前請再確認。</p>
+  </section>
+</div>
+
 <div class="view" id="alerts">
   <section class="wrap" aria-labelledby="alert-title">
     <h2 id="alert-title">路況</h2>
@@ -124,24 +168,7 @@
         <div id="pack"></div>
         <button type="button" class="text-btn" id="pack-reset">全部取消勾選</button>
       </section>
-      <form class="panel" id="gas" aria-labelledby="gas-title">
-        <h3 id="gas-title">油錢試算</h3>
-        <output id="gas-out" for="mpg price people"></output>
-          <div class="field">
-            <label for="mpg">每加侖可跑幾英里</label>
-            <div class="stepper"><button type="button" data-step="-1" data-for="mpg" aria-label="每加侖可跑幾英里減少">−</button><input type="number" id="mpg" value="30" min="5" max="150" step="any" inputmode="numeric"><button type="button" data-step="1" data-for="mpg" aria-label="每加侖可跑幾英里增加">+</button></div>
-          </div>
-          <div class="field">
-            <label for="price">每加侖油價</label>
-            <div class="stepper"><button type="button" data-step="-0.1" data-for="price" aria-label="每加侖油價減少">−</button><input type="number" id="price" value="3.5" min="0.5" max="15" step="any" inputmode="decimal"><button type="button" data-step="0.1" data-for="price" aria-label="每加侖油價增加">+</button></div>
-          </div>
-          <div class="field">
-            <label for="people">幾個人分</label>
-            <div class="stepper"><button type="button" data-step="-1" data-for="people" aria-label="幾個人分減少">−</button><input type="number" id="people" value="2" min="1" max="9" step="any" inputmode="numeric"><button type="button" data-step="1" data-for="people" aria-label="幾個人分增加">+</button></div>
-          </div>
-        <p class="hint">油價以美元計，3.5 是假設值，請改成當時的價格。繞路多的話，再抓兩成。</p>
-      </form>
-    </div>
+      <div>
     <h3>行前須知</h3>
     <div class="info">
         <details>
@@ -165,6 +192,8 @@
           <p>進新墨西哥州撥慢 1 小時。夏令時間期間（約 3 到 11 月）進亞利桑那州再撥慢 1 小時，之後和加州同時；冬天則是進加州才撥慢。</p>
         </details>
     </div>
+      </div>
+    </div>
   </section>
 </div>
 </main>
@@ -172,6 +201,7 @@
 <nav class="tabs" aria-label="主選單">
   <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>首頁</a>
   <a href="#trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21L10 3M16 21L14 3M12 5v2M12 11v2M12 17v2"/></svg>行程</a>
+  <a href="#budget"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM4 7l11-3v3M16 13.500h.5"/></svg>預算</a>
   <a href="#alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>路況</a>
   <a href="#prep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v12H5zM9 8V5h6v3M9 13l2 2 4-4"/></svg>準備</a>
 </nav>
@@ -181,8 +211,9 @@
   <p>一路平安，記得加滿油。</p>
 </footer>
 <noscript><p class="wrap">每日行程需要開啟 JavaScript 才能顯示。</p></noscript>
-<script src="data.js?v=6"></script>
-<script src="stickers.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=9"></script>
+<script src="photos.js?v=9"></script>
+<script src="stickers.js?v=9"></script>
+<script src="app.js?v=9"></script>
 </body>
 </html>
