@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=5">
+<link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body data-view="home">
 <a class="skip" href="#trip">跳到每日行程</a>
@@ -99,52 +99,71 @@
 </div>
 
 <div class="view" id="alerts">
-  <section class="wrap alerts" aria-labelledby="alert-title">
-    <h2 id="alert-title">這趟會碰到的封路和整修</h2>
-    <p class="lead">2026 年 12 月 17 日查到的狀況，行程已經避開。出發前一週請再查一次。</p>
-    <dl>
-      <div><dt><a class="chip" href="#day-14">第 14 天</a>加州 Amboy 以東封閉</dt><dd>Kelbaker Road 經 Essex 到 Mountain Springs Road 的老路不通，沒有公布重開日期。第 14 天改走 I-40，再從 Kelbaker Road 南下到 Amboy。</dd></div>
-      <div><dt><a class="chip" href="#day-3">第 3 天</a>老岩鏈橋只能從密蘇里側進</dt><dd>伊利諾側的運河橋在施工。第 3 天請導航到聖路易的 Chain of Rocks Park。</dd></div>
-      <div><dt><a class="chip" href="#day-14">第 14 天</a>聖塔莫尼卡碼頭拱門不在原位</dt><dd>原版招牌拆下修復，預計 2027 年底回來，現場有一座縮小版複製品可以拍照。</dd></div>
-      <div><dt><a class="chip" href="#day-13">第 13 天</a>I-40 在 Seligman 以西施工</dt><dd>預計到 2027 年春末。第 13 天本來就走歷史 66 號公路，剛好不受影響。</dd></div>
-    </dl>
-    <p>最新消息：<a href="https://route66roadmap.com/route-66-closures-and-travel-alerts/">Route 66 封路清單</a>、<a href="https://dpw.sbcounty.gov/operations/nth-road-closures/">聖貝納迪諾郡道路公告</a>、<a href="https://www.az511.gov/">亞利桑那路況</a></p>
+  <section class="wrap" aria-labelledby="alert-title">
+    <h2 id="alert-title">路況</h2>
+    <div class="all-clear">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.500l4.500 4.500L19 7.500"/></svg>
+      <p><b>行程都避開了，照著走就好</b><span>查詢日期是 2026 年 12 月 17 日，出發前一週請再查一次。</span></p>
+    </div>
+    <h3>沿途會遇到的 <span id="alert-n"></span> 件事</h3>
+    <ul class="alert-list" id="alert-list"></ul>
+    <h3>出發當天查即時路況</h3>
+    <p class="hint">依行程順序排列，點開是各州交通單位的官方地圖。</p>
+    <ul class="link-grid" id="road-links"></ul>
+    <p class="more">也可以看<a href="https://route66roadmap.com/route-66-closures-and-travel-alerts/">66 號公路封路清單</a>和<a href="https://dpw.sbcounty.gov/operations/nth-road-closures/">Amboy 一帶的郡道公告</a>。</p>
   </section>
-
 </div>
 
 <div class="view" id="prep">
-  <section class="prep" aria-labelledby="prep-title">
-    <div class="wrap">
-      <h2 id="prep-title">出發前準備</h2>
-      <div class="prep-grid">
-        <div>
-          <h3>什麼時候去</h3>
-          <p>4 到 5 月、9 到 10 月最舒服。夏天的莫哈維沙漠常超過 40°C，冬天的 Flagstaff 和大峽谷會下雪，部分小店也會休息。</p>
-          <h3>租車</h3>
-          <p>選「芝加哥取車、洛杉磯還車」，訂車時看清楚異地還車費。持台灣駕照請帶駕照正本、國際駕照和護照，並向租車公司確認規定。</p>
-          <h3>簽證</h3>
-          <p>持台灣護照短期觀光可申請 ESTA，只在<a href="https://esta.cbp.dhs.gov/">美國官方網站</a>辦理，費用以官網為準。</p>
-          <h3>國家公園門票</h3>
-          <p>大峽谷每車 35 美元，16 歲以上的非美國居民每人再加 100 美元。非居民年票 250 美元，兩位大人同行，加上石化森林（每車 25 美元）通常買年票比較划算。大峽谷入口不收現金，請看<a href="https://www.nps.gov/grca/planyourvisit/fees.htm">官方票價</a>。</p>
-          <h3>時差</h3>
-          <p>往西開會賺到時間：進新墨西哥州撥慢 1 小時。夏令時間期間（約 3 到 11 月）進亞利桑那州再撥慢 1 小時，之後和加州同時；冬天則是進加州才撥慢。</p>
-        </div>
-        <div class="tools">
-          <form class="gas" id="gas">
-            <h3>油錢試算</h3>
-            <label>每加侖可跑幾英里 <input type="number" id="mpg" value="30" min="5" max="150" step="1" inputmode="numeric"></label>
-            <label>每加侖油價（美元） <input type="number" id="price" value="3.5" min="0.5" max="15" step="0.1" inputmode="decimal"></label>
-            <label>幾個人分 <input type="number" id="people" value="2" min="1" max="9" step="1" inputmode="numeric"></label>
-            <output id="gas-out" for="mpg price people"></output>
-            <p class="hint">油價是假設值，請改成當時的價格。繞路多的話，再抓兩成。</p>
-          </form>
-          <fieldset class="pack">
-            <legend>行李檢查</legend>
-            <div id="pack"></div>
-          </fieldset>
-        </div>
-      </div>
+  <section class="wrap" aria-labelledby="prep-title">
+    <h2 id="prep-title">出發前準備</h2>
+    <div class="prep-grid">
+      <section class="panel" aria-labelledby="pack-title">
+        <div class="panel-head"><h3 id="pack-title">行李檢查</h3><span id="pack-n" aria-live="polite"></span></div>
+        <progress id="pack-bar" aria-labelledby="pack-title"></progress>
+        <div id="pack"></div>
+        <button type="button" class="text-btn" id="pack-reset">全部取消勾選</button>
+      </section>
+      <form class="panel" id="gas" aria-labelledby="gas-title">
+        <h3 id="gas-title">油錢試算</h3>
+        <output id="gas-out" for="mpg price people"></output>
+          <div class="field">
+            <label for="mpg">每加侖可跑幾英里</label>
+            <div class="stepper"><button type="button" data-step="-1" data-for="mpg" aria-label="每加侖可跑幾英里減少">−</button><input type="number" id="mpg" value="30" min="5" max="150" step="any" inputmode="numeric"><button type="button" data-step="1" data-for="mpg" aria-label="每加侖可跑幾英里增加">+</button></div>
+          </div>
+          <div class="field">
+            <label for="price">每加侖油價</label>
+            <div class="stepper"><button type="button" data-step="-0.1" data-for="price" aria-label="每加侖油價減少">−</button><input type="number" id="price" value="3.5" min="0.5" max="15" step="any" inputmode="decimal"><button type="button" data-step="0.1" data-for="price" aria-label="每加侖油價增加">+</button></div>
+          </div>
+          <div class="field">
+            <label for="people">幾個人分</label>
+            <div class="stepper"><button type="button" data-step="-1" data-for="people" aria-label="幾個人分減少">−</button><input type="number" id="people" value="2" min="1" max="9" step="any" inputmode="numeric"><button type="button" data-step="1" data-for="people" aria-label="幾個人分增加">+</button></div>
+          </div>
+        <p class="hint">油價以美元計，3.5 是假設值，請改成當時的價格。繞路多的話，再抓兩成。</p>
+      </form>
+    </div>
+    <h3>行前須知</h3>
+    <div class="info">
+        <details>
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v14H5zM5 10h14M9 3v4M15 3v4"/></svg><span><b>什麼時候去</b><small>4 到 5 月、9 到 10 月</small></span></summary>
+          <p>夏天的莫哈維沙漠常超過 40°C。冬天的 Flagstaff 和大峽谷會下雪，部分小店也會休息。</p>
+        </details>
+        <details>
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 16v-4l2-5h12l2 5v4zM4 12h16M7 16v2M17 16v2"/></svg><span><b>租車</b><small>芝加哥取車、洛杉磯還車</small></span></summary>
+          <p>訂車時看清楚異地還車費。持台灣駕照請帶駕照正本、國際駕照和護照，並向租車公司確認規定。</p>
+        </details>
+        <details>
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18H6zM12 7a3.500 3.500 0 1 0 0 7 3.500 3.500 0 0 0 0-7M9 17.500h6"/></svg><span><b>簽證</b><small>台灣護照可申請 ESTA</small></span></summary>
+          <p>短期觀光適用。只在<a href="https://esta.cbp.dhs.gov/">美國官方網站</a>辦理，費用以官網為準。</p>
+        </details>
+        <details>
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19l6-11 4 7 2-3 6 7z"/></svg><span><b>國家公園門票</b><small>兩位大人以上，買年票較划算</small></span></summary>
+          <p>大峽谷每車 35 美元，16 歲以上的非美國居民每人再加 100 美元。石化森林每車 25 美元。非居民年票是 250 美元。大峽谷入口不收現金，請看<a href="https://www.nps.gov/grca/planyourvisit/fees.htm">官方票價</a>。</p>
+        </details>
+        <details>
+          <summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16M12 8v4l3 2"/></svg><span><b>時差</b><small>往西開，一路賺 2 小時</small></span></summary>
+          <p>進新墨西哥州撥慢 1 小時。夏令時間期間（約 3 到 11 月）進亞利桑那州再撥慢 1 小時，之後和加州同時；冬天則是進加州才撥慢。</p>
+        </details>
     </div>
   </section>
 </div>
@@ -162,8 +181,8 @@
   <p>一路平安，記得加滿油。</p>
 </footer>
 <noscript><p class="wrap">每日行程需要開啟 JavaScript 才能顯示。</p></noscript>
-<script src="data.js?v=5"></script>
-<script src="stickers.js?v=5"></script>
-<script src="app.js?v=5"></script>
+<script src="data.js?v=6"></script>
+<script src="stickers.js?v=6"></script>
+<script src="app.js?v=6"></script>
 </body>
 </html>

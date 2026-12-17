@@ -180,4 +180,23 @@ const DAYS = [
   },
 ];
 
-const PACK = ["護照和 ESTA 或簽證", "駕照正本和國際駕照", "信用卡和一點現金", "離線地圖", "車用手機架和充電器", "太陽眼鏡和防曬", "薄外套（山洞、高海拔會冷）", "每人 4 公升飲水", "裝紀念品的空袋子"];
+const PACK = {
+  "證件和錢": ["護照和 ESTA 或簽證", "駕照正本和國際駕照", "信用卡和一點現金"],
+  "車上用": ["離線地圖", "車用手機架和充電器", "每人 4 公升飲水"],
+  "隨身帶": ["太陽眼鏡和防曬", "薄外套（山洞、高海拔會冷）", "裝紀念品的空袋子"],
+};
+
+// 路況提醒，依天數排序。type 會顯示成標籤：封路 / 施工 / 整修
+const ALERTS = [
+  { day: 3, type: "封路", title: "老岩鏈橋，伊利諾側進不去", what: "運河橋施工中，只剩密蘇里側可以上橋。", todo: "導航到聖路易的 Chain of Rocks Park。" },
+  { day: 13, type: "施工", title: "I-40，Seligman 以西", what: "路面施工，預計到 2027 年春末。", todo: "照行程走歷史 66 號公路，不會碰到。" },
+  { day: 14, type: "封路", title: "加州 Amboy 以東的老路", what: "Kelbaker Road 經 Essex 到 Mountain Springs Road 不通，沒有公布重開日期。", todo: "先走 I-40，再從 Kelbaker Road 南下到 Amboy。" },
+  { day: 14, type: "整修", title: "聖塔莫尼卡碼頭的拱門招牌", what: "原版拆下修復，預計 2027 年底回來。", todo: "碼頭照常開放，可以和縮小版複製品合照。" },
+];
+
+const ROAD_LINKS = [
+  ["伊利諾州", "https://www.gettingaroundillinois.com/"], ["密蘇里州", "https://traveler.modot.org/map/"],
+  ["堪薩斯州", "https://www.kandrive.gov/"], ["奧克拉荷馬州", "https://oktraffic.org/"],
+  ["德州", "https://drivetexas.org/"], ["新墨西哥州", "https://nmroads.com/"],
+  ["亞利桑那州", "https://www.az511.gov/"], ["加州", "https://quickmap.dot.ca.gov/"],
+];

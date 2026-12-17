@@ -172,24 +172,52 @@ start.value = store.get("r66-start") || "";
 start.addEventListener("input", showDates);
 showDates();
 
+/* 路況 */
+$("#alert-n").textContent = ALERTS.length;
+$("#alert-list").innerHTML = ALERTS.map((a) => `<li>
+    <p class="tags"><span class="tag${a.type === "封路" ? " stop" : ""}">${a.type}</span><a href="#day-${a.day}">第 ${a.day} 天的行程</a></p>
+    <h4>${a.title}</h4><p>${a.what}</p><p class="todo"><b>怎麼走</b>${a.todo}</p></li>`).join("");
+$("#road-links").innerHTML = ROAD_LINKS.map(([name, url]) => `<li><a href="${url}" target="_blank" rel="noopener">${name}</a></li>`).join("");
+
 /* 油錢 */
 function gas() {
   const [mpg, price, people] = ["#mpg", "#price", "#people"].map((s) => Number($(s).value));
   if (!(mpg > 0 && price > 0 && people >= 1)) { $("#gas-out").textContent = "請把三格都填上大於 0 的數字。"; return; }
   const cost = (total / mpg) * price;
-  $("#gas-out").textContent = `全程約 ${fmt(cost)} 美元，每人 ${fmt(cost / people)} 美元`;
+  $("#gas-out").innerHTML = `<span>每人 <b class="num">${fmt(cost / people)}</b> 美元</span><span>全程共 ${fmt(cost)} 美元</span>`;
 }
 $("#gas").addEventListener("input", gas);
 $("#gas").addEventListener("submit", (e) => e.preventDefault());
+$("#gas").addEventListener("click", (e) => {
+  const b = e.target.closest("[data-step]");
+  if (!b) return;
+  const i = document.getElementById(b.dataset.for);
+  const next = Math.min(Math.max(Number(i.value) + Number(b.dataset.step), Number(i.min)), Number(i.max));
+  i.value = Math.round(next * 10) / 10;
+  gas();
+});
 gas();
 
 /* 行李 */
 let packed = [];
 try { packed = JSON.parse(store.get("r66-pack")) || []; } catch { /* 資料壞掉就重新開始 */ }
-$("#pack").innerHTML = PACK.map((p) => `<label><input type="checkbox" value="${p}"${packed.includes(p) ? " checked" : ""}> <span>${p}</span></label>`).join("");
-$("#pack").addEventListener("change", () => {
-  store.set("r66-pack", JSON.stringify([...document.querySelectorAll("#pack :checked")].map((c) => c.value)));
-});
+$("#pack").innerHTML = Object.entries(PACK).map(([group, items]) => `<fieldset><legend>${group}</legend>${items.map((p) =>
+  `<label><input type="checkbox" value="${p}"${packed.includes(p) ? " checked" : ""}><span>${p}</span></label>`).join("")}</fieldset>`).join("");
+const boxes = [...document.querySelectorAll("#pack input")];
+function showPacked() {
+  const done = boxes.filter((c) => c.checked).length;
+  $("#pack-n").textContent = done === boxes.length ? "都帶齊了！" : `${done} / ${boxes.length}`;
+  $("#pack-bar").max = boxes.length;
+  $("#pack-bar").value = done;
+  $("#pack-reset").hidden = !done;
+}
+function savePacked() {
+  store.set("r66-pack", JSON.stringify(boxes.filter((c) => c.checked).map((c) => c.value)));
+  showPacked();
+}
+$("#pack").addEventListener("change", savePacked);
+$("#pack-reset").addEventListener("click", () => { boxes.forEach((c) => { c.checked = false; }); savePacked(); boxes[0].focus(); });
+showPacked();
 
 /* 內容是載入後才產生的，所以從 #day-5 這類連結進來時要自己跳過去 */
 route();
