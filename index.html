@@ -5,28 +5,34 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>66 號公路 14 天慢慢開｜芝加哥到聖塔莫尼卡自駕行程</title>
 <meta name="description" content="14 天美國 66 號公路自駕行程：每日路線、景點、吃住建議、封路提醒與油錢試算。">
-<meta name="theme-color" content="#2f3936">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath d='M8 8q24 8 48 0q-2 14 2 24q0 20-26 28Q6 52 6 32Q10 22 8 8z' fill='%23fff' stroke='%231f2725' stroke-width='4'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='900' font-size='26' text-anchor='middle' fill='%231f2725'%3E66%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#f6f8f9">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="66 公路">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,700&family=Noto+Sans+TC:wght@400;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="styles.css?v=3">
+<link rel="stylesheet" href="styles.css?v=4">
 </head>
-<body>
+<body data-view="home">
 <a class="skip" href="#trip">跳到每日行程</a>
 
-<!-- 行程馬路上的跑車（俯視，車頭朝下） -->
+<!-- 跑車（俯視，車頭朝下） -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="car" viewBox="0 0 80 160">
-    <g fill="#131414" stroke="#e6e5e2" stroke-width="2"><rect x="3" y="22" width="13" height="32" rx="4"/><rect x="64" y="22" width="13" height="32" rx="4"/><rect x="4" y="106" width="12" height="28" rx="4"/><rect x="64" y="106" width="12" height="28" rx="4"/></g>
-    <path d="M18 6h44q10 2 11 18 1 18-3 34-2 14 1 34 3 22-3 40-6 20-28 22-22-2-28-22-6-18-3-40 3-20 1-34Q6 42 7 24 8 8 18 6z" fill="#c4c6c5" stroke="#e6e5e2" stroke-width="4"/>
-    <path d="M32 6h6v147l-6-1zM42 6h6v146l-6 1z" fill="#2d2f2f"/>
-    <path d="M18 92q22 14 44 0l-4-16H22zM23 42q17-8 34 0l-2-18q-15-4-30 0z" fill="#5b5e5d" stroke="#222424" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M14 140q4 8 11 11M66 140q-4 8-11 11" stroke="#e6e5dc" stroke-width="5" stroke-linecap="round"/>
-    <path d="M14 5h52" stroke="#222424" stroke-width="6" stroke-linecap="round"/>
+    <g fill="#6f7c84"><rect x="2" y="26" width="12" height="32" rx="4"/><rect x="66" y="26" width="12" height="32" rx="4"/><rect x="7" y="108" width="10" height="26" rx="4"/><rect x="63" y="108" width="10" height="26" rx="4"/></g>
+    <path d="M20 9q20-7 40 0 13 7 14 31 0 18-6 34-1 24 2 48-2 24-16 29-14 5-28 0-14-5-16-29 3-24 2-48-6-16-6-34Q7 16 20 9z" fill="#f3d77c" stroke="#a08d4e" stroke-width="3"/>
+    <path d="M33 6h5v147h-5zM42 6h5v147h-5z" fill="#fffaf0"/>
+    <path d="M18 105q22 11 44 0l-6-20H24zM26 54h28l-4-24q-10-4-20 0z" fill="#cfdce3" stroke="#8c9aa2" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M29 15h22M30 21h20" stroke="#8c9aa2" stroke-width="2.5" stroke-linecap="round"/>
+    <g fill="#fffdf6" stroke="#8c9aa2" stroke-width="2.5"><circle cx="20" cy="137" r="6"/><circle cx="60" cy="137" r="6"/></g>
   </symbol>
 </svg>
 
+<main>
+<div class="view" id="home">
 <header class="hero">
   <div class="hero-copy">
     <h1>66 號公路<br>14 天慢慢開</h1>
@@ -34,33 +40,35 @@
     <a class="btn" href="#trip">看每日行程</a>
   </div>
   <svg class="scene" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <path d="M0 190q60-40 170-40h110l40 60h150l40-80h190l44 80h110l46-52h180q80 0 120 30v232H0z" fill="#b0adaa"/>
-    <path d="M0 232q300-50 620-16t580-8v212H0z" fill="#969591"/>
-    <path d="M0 274h1200v146H0z" fill="#3e403f"/>
-    <path d="M0 274h1200" stroke="#e6e5e2" stroke-width="5"/>
-    <path d="M0 384h1200" stroke="#e6e5e2" stroke-width="6" stroke-dasharray="90 60"/>
+    <circle cx="742" cy="120" r="46" fill="#fbf3e0"/>
+    <path d="M0 190q60-40 170-40h110l40 60h150l40-80h190l44 80h110l46-52h180q80 0 120 30v232H0z" fill="#eadfd6"/>
+    <path d="M0 232q300-50 620-16t580-8v212H0z" fill="#dde5dc"/>
+    <path d="M0 274h1200v146H0z" fill="#cdd5da"/>
+    <path d="M0 274h1200M0 384h1200" stroke="#fff" stroke-width="5"/>
+    <path d="M0 384h1200" stroke="#cdd5da" stroke-width="7" stroke-dasharray="60 90"/>
     <g class="car-fit"><g class="hero-car">
-      <ellipse cx="600" cy="351" rx="268" ry="9" fill="#282a29"/>
-      <g transform="translate(860 200) scale(-1 1)">
-        <path d="M14 108Q8 82 34 72q44-12 98-16Q184 18 256 18q62 0 112 38 70 4 114 24 26 12 24 32l-6 18H24z" fill="#bebfbf"/>
-        <path d="M14 108h492l-6 22H24z" fill="#8d8f8f"/>
-        <path d="M16 94h490l1 9H14z" fill="#2d2f2f"/>
-        <path d="M152 56q42-27 94-28v28zM258 28q46 2 88 28h-88z" fill="#5b5e5d"/>
-        <path d="M252 20v88M352 60l-8 48" stroke="#2d2f2f" stroke-width="2.5" fill="none"/>
-        <path d="M14 66 4 48h46l10 16z" fill="#2d2f2f"/>
-        <path d="M462 72q24 6 32 18l-24-2q-10-6-8-16z" fill="#e6e5dc"/>
-        <path d="M14 80h14v12H14z" fill="#6d5553"/>
-        <path d="M222 74h18" stroke="#2d2f2f" stroke-width="4" stroke-linecap="round"/>
-        <g id="wheel"><circle cx="112" cy="112" r="39" fill="#2d2f2f"/><circle cx="112" cy="114" r="34" fill="#1c1e1d"/><circle cx="112" cy="114" r="21" fill="#cacccb"/><path d="M112 94v40M92 114h40M98 100l28 28M126 100l-28 28" stroke="#707271" stroke-width="4"/><circle cx="112" cy="114" r="6" fill="#1c1e1d"/></g>
-        <use href="#wheel" x="300"/>
+      <ellipse cx="600" cy="351" rx="268" ry="9" fill="#b5c0c6"/>
+      <!-- 911：圓頭燈、溜背、鴨尾（車頭朝左） -->
+      <g transform="translate(852 203) scale(-1 1)">
+        <path d="M20 124Q7 120 7 102l5-22q4-11 24-17C92 46 138 6 216 1q44-3 76 13l48 38c48-3 98 1 124 14 20 9 28 22 30 38 2 13-2 20-12 20z" fill="#f3d77c"/>
+        <path d="M8 104h486q2 14-10 20H20Q8 120 8 104z" fill="#e4c568"/>
+        <path d="M44 60 12 51q-6 0-5 6l3 13 26 4z" fill="#dcbc5e"/>
+        <path d="M176 103h184v8H176z" fill="#fffaf0"/>
+        <path d="M206 17Q154 25 112 52q-2 4 4 4h82zM216 16q42-4 66 5l42 35H209z" fill="#c3d4de"/>
+        <path d="M203 56q-4 30 6 62h104q18-30 14-62" stroke="#d0b054" stroke-width="2.5" fill="none"/>
+        <path d="M340 53q60 2 112 12" stroke="#f9e7a8" stroke-width="3" fill="none"/>
+        <path d="M216 69h17" stroke="#8f7f4a" stroke-width="4" stroke-linecap="round"/>
+        <ellipse cx="468" cy="81" rx="10" ry="14" transform="rotate(-14 468 81)" fill="#fffdf6" stroke="#d0b054" stroke-width="3"/>
+        <path d="M484 100h10v7h-10z" fill="#e9a976"/><path d="M10 84h20v10H8z" fill="#cf8f84"/>
+        <g id="wheel" transform="translate(136 112)"><circle r="41" cy="-1" fill="#cdd5da"/><circle r="35" fill="#7b8890"/><circle r="26" fill="#aebac1"/><g fill="#f8fafb"><path d="M-5-9-9-23Q0-28 9-23L5-9z" transform="rotate(0)"/><path d="M-5-9-9-23Q0-28 9-23L5-9z" transform="rotate(72)"/><path d="M-5-9-9-23Q0-28 9-23L5-9z" transform="rotate(144)"/><path d="M-5-9-9-23Q0-28 9-23L5-9z" transform="rotate(216)"/><path d="M-5-9-9-23Q0-28 9-23L5-9z" transform="rotate(288)"/></g><circle r="7" fill="#f8fafb"/></g>
+        <use href="#wheel" x="264"/>
       </g>
-      <circle cx="560" cy="281" r="27" fill="#e6e5e2"/><text x="559" y="292" text-anchor="middle" class="num" font-size="34" fill="#222424">66</text>
+      <circle cx="588" cy="282" r="25" fill="#fff" stroke="#d0b054" stroke-width="3"/><text x="587" y="293" text-anchor="middle" class="num" font-size="32" fill="#4d6b7d">66</text>
     </g></g>
   </svg>
 </header>
 
-<main>
-  <section class="overview wrap" aria-labelledby="map-title">
+<section class="overview wrap" aria-labelledby="map-title">
     <h2 id="map-title">由東往西，一路追著夕陽</h2>
     <p class="lead">全程約 <b id="total-mi"></b>（<b id="total-km"></b>），橫跨 8 個州。點地圖上的數字，看那天住在哪裡。</p>
     <div class="map-scroll" tabindex="0" role="region" aria-label="路線示意圖，可左右捲動"><svg id="map" viewBox="0 0 1000 370" role="group" aria-label="14 天過夜地點"></svg></div>
@@ -72,13 +80,20 @@
     </div>
   </section>
 
+</div>
+
+<div class="view" id="plan">
   <nav class="days" aria-label="選擇天數"><ol id="day-nav"></ol></nav>
 
+  <div class="lap" aria-hidden="true"><svg class="lap-car" viewBox="0 0 80 160"><use href="#car"/></svg></div>
   <div class="trip" id="trip">
     <div class="road" aria-hidden="true"><svg class="road-car" viewBox="0 0 80 160"><use href="#car"/></svg></div>
     <div id="states"></div>
   </div>
 
+</div>
+
+<div class="view" id="alerts">
   <section class="wrap alerts" aria-labelledby="alert-title">
     <h2 id="alert-title">這趟會碰到的封路和整修</h2>
     <p class="lead">2026 年 12 月 17 日查到的狀況，行程已經避開。出發前一週請再查一次。</p>
@@ -91,6 +106,9 @@
     <p>最新消息：<a href="https://route66roadmap.com/route-66-closures-and-travel-alerts/">Route 66 封路清單</a>、<a href="https://dpw.sbcounty.gov/operations/nth-road-closures/">聖貝納迪諾郡道路公告</a>、<a href="https://www.az511.gov/">亞利桑那路況</a></p>
   </section>
 
+</div>
+
+<div class="view" id="prep">
   <section class="prep" aria-labelledby="prep-title">
     <div class="wrap">
       <h2 id="prep-title">出發前準備</h2>
@@ -124,15 +142,23 @@
       </div>
     </div>
   </section>
+</div>
 </main>
+
+<nav class="tabs" aria-label="主選單">
+  <a href="#home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>首頁</a>
+  <a href="#trip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 21L10 3M16 21L14 3M12 5v2M12 11v2M12 17v2"/></svg>行程</a>
+  <a href="#alerts"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4l9 16H3zM12 10v4M12 17v.5"/></svg>路況</a>
+  <a href="#prep"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14v12H5zM9 8V5h6v3M9 13l2 2 4-4"/></svg>準備</a>
+</nav>
 
 <footer>
   <p>里程和車程都是估計值，沒有包含塞車和停留時間。店家營業時間請在出發前確認。</p>
   <p>一路平安，記得加滿油。</p>
 </footer>
 <noscript><p class="wrap">每日行程需要開啟 JavaScript 才能顯示。</p></noscript>
-<script src="data.js?v=3"></script>
-<script src="stickers.js?v=3"></script>
-<script src="app.js?v=3"></script>
+<script src="data.js?v=4"></script>
+<script src="stickers.js?v=4"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
