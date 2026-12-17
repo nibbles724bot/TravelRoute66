@@ -17,13 +17,26 @@ function mapsUrl([origin, destination, waypoints]) {
   return `https://www.google.com/maps/dir/?${q}`;
 }
 
+// 里程表：指針指向到當天為止累積開了多少
+function dial(n) {
+  const sum = DAYS.slice(0, n).reduce((t, d) => t + d.mi, 0);
+  const ticks = Array.from({ length: 11 }, (_, i) => `<path d="M100 22v${i % 5 ? 9 : 16}" transform="rotate(${-120 + i * 24} 100 100)"/>`).join("");
+  return `<svg class="dial" viewBox="0 0 200 200" role="img" aria-label="累積 ${fmt(sum)} 英里">
+    <circle cx="100" cy="100" r="96" fill="#c9cdca"/><circle cx="100" cy="100" r="88" fill="#1f2725"/>
+    <g stroke="#ece8dc" stroke-width="4">${ticks}</g>
+    <path d="M97 112 100 34l3 78z" fill="#c46a5c" transform="rotate(${-120 + (sum / total) * 240} 100 100)"/><circle cx="100" cy="100" r="9" fill="#c9cdca"/>
+    <text class="num" x="100" y="150" text-anchor="middle" font-size="36" fill="#f6f5f0">${fmt(sum)}</text>
+    <text x="100" y="172" text-anchor="middle" font-size="15" fill="#ece8dc">累積英里</text></svg>`;
+}
+
 function dayHtml(n) {
   const d = DAYS[n - 1];
   const drive = d.mi
     ? `${d.from}到${d.to}，約 ${d.mi} 英里（${fmt(d.mi * KM)} 公里），開車 ${d.hrs} 小時`
     : "今天不開車，在市區散步";
   return `<article class="day" id="day-${n}" aria-labelledby="t-${n}">
-    <svg class="sticker" viewBox="-8 -8 216 196" aria-hidden="true"><g stroke="#33264d" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${STICKERS[n - 1]}</g></svg>
+    <div class="day-side"><svg class="badge" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#c9cdca"/><circle cx="100" cy="100" r="88" fill="#24443a"/><circle cx="100" cy="100" r="81" fill="#ece8dc"/>
+      <g transform="translate(34 40.6) scale(.66)" stroke="#1f2725" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">${STICKERS[n - 1]}</g></svg>${dial(n)}</div>
     <div class="day-head">
       <p class="day-no">第 <span class="num">${n}</span> 天 <time class="day-date" data-day="${n}"></time></p>
       <h3 id="t-${n}">${d.title}</h3>

@@ -1,13 +1,13 @@
 // 行程資料：要改行程，改這個檔案就好。
 // mi = 當日估計英里；pin = 地圖座標與標籤位置；route = Google 地圖導航點（中途點最多 3 個，手機才能全部顯示）
 const STATES = [
-  { name: "伊利諾州", en: "Illinois", color: "#d8f0bf", days: [1, 2] },
-  { name: "密蘇里州", en: "Missouri", color: "#bfe9dc", days: [3, 4] },
-  { name: "堪薩斯州和奧克拉荷馬州", en: "Kansas & Oklahoma", color: "#ffd3c2", days: [5, 6] },
-  { name: "德州", en: "Texas", color: "#ffe694", days: [7] },
-  { name: "新墨西哥州", en: "New Mexico", color: "#f9cde0", days: [8, 9, 10] },
-  { name: "亞利桑那州", en: "Arizona", color: "#ffc79f", days: [11, 12, 13] },
-  { name: "加州", en: "California", color: "#b5e3f7", days: [14] },
+  { name: "伊利諾州", en: "Illinois", color: "#dfe2d8", days: [1, 2] },
+  { name: "密蘇里州", en: "Missouri", color: "#d3dbd8", days: [3, 4] },
+  { name: "堪薩斯州和奧克拉荷馬州", en: "Kansas & Oklahoma", color: "#e2dad0", days: [5, 6] },
+  { name: "德州", en: "Texas", color: "#e4dfcd", days: [7] },
+  { name: "新墨西哥州", en: "New Mexico", color: "#dcd5d3", days: [8, 9, 10] },
+  { name: "亞利桑那州", en: "Arizona", color: "#ddd1c4", days: [11, 12, 13] },
+  { name: "加州", en: "California", color: "#cfd8dc", days: [14] },
 ];
 
 const DAYS = [
