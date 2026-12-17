@@ -1,0 +1,132 @@
+:root {
+  --ink: #33264d;
+  --cherry: #d92450;
+  --pink: #ff8fab;
+  --sun: #ffc93c;
+  --sky: #8fd8ee;
+  --asphalt: #6b5b8c;
+  --road-x: max(8px, calc(50% - 540px));
+  --road-w: 46px;
+  --nav-h: 60px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--nav-h) + 16px); -webkit-text-size-adjust: 100%; }
+body { margin: 0; color: var(--ink); background: #fff; font: 400 1.0625rem/1.75 "Chiron GoRound TC", "PingFang TC", "Microsoft JhengHei", sans-serif; overflow-wrap: anywhere; }
+h1, h2, h3 { font-weight: 900; line-height: 1.25; margin: 0; text-wrap: balance; }
+h2 { font-size: clamp(1.6rem, 1.1rem + 2vw, 2.5rem); }
+p { margin: 0; text-wrap: pretty; }
+a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+b { font-weight: 900; }
+:focus-visible { outline: 4px solid var(--cherry); outline-offset: 3px; border-radius: 8px; }
+.num { font-family: "Lilita One", "Chiron GoRound TC", sans-serif; }
+.wrap { max-width: 1080px; margin-inline: auto; padding: 72px 20px; }
+.lead { margin-top: 10px; max-width: 38em; }
+.hint { font-size: .9rem; }
+.skip { position: absolute; left: 12px; top: -80px; background: #fff; padding: 10px 16px; z-index: 20; }
+.skip:focus { top: 12px; }
+
+.btn { display: inline-block; background: var(--cherry); color: #fff; font-weight: 900; text-decoration: none; padding: 12px 28px; border-radius: 99px; border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink); transition: transform .12s, box-shadow .12s; }
+.btn:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
+.btn:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }
+.btn.small { margin-top: 22px; padding: 8px 20px; background: #fff; color: var(--ink); }
+
+/* 首頁 */
+.hero { background: var(--sky); display: flex; flex-direction: column; min-height: min(100svh, 860px); overflow: hidden; }
+.hero-copy { text-align: center; padding: clamp(36px, 7vh, 76px) 20px 0; position: relative; z-index: 1; }
+.hero h1 { font-size: clamp(2.9rem, 1.4rem + 6.6vw, 6rem); line-height: 1.1; }
+.hero p { max-width: 27em; margin: 16px auto 22px; font-weight: 600; }
+.scene { width: 100%; flex: 1 1 280px; height: 0; min-height: 280px; display: block; }
+.hero-car { animation: arrive 1.5s cubic-bezier(.2, .9, .3, 1.15) both; transform-origin: 600px 295px; }
+@keyframes arrive { from { transform: scale(.08); } }
+
+/* 地圖 */
+.map-scroll { overflow-x: auto; margin: 24px -20px 8px; padding: 0 20px; }
+#map { display: block; width: 100%; min-width: 800px; }
+#map path { fill: none; stroke-linecap: round; }
+.m-edge { stroke: var(--ink); stroke-width: 26; }
+.m-road { stroke: var(--asphalt); stroke-width: 18; }
+.m-dash { stroke: #ffe694; stroke-width: 3; stroke-dasharray: 10 12; }
+.m-pin { fill: #fff; stroke: var(--ink); stroke-width: 4; }
+#map text { fill: var(--ink); font-size: 20px; }
+#map .m-label { font-size: 18px; font-weight: 900; stroke: #fff; stroke-width: 6px; stroke-linejoin: round; paint-order: stroke fill; }
+#map a:hover .m-pin, #map a:focus-visible .m-pin { fill: var(--sun); }
+.date-box { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; margin-top: 28px; }
+.date-box label { font-weight: 900; }
+input[type="date"], input[type="number"] { font: inherit; color: inherit; background: #fff; border: 3px solid var(--ink); border-radius: 14px; padding: 7px 12px; min-height: 48px; }
+
+/* 天數列 */
+.days { position: sticky; top: 0; z-index: 10; background: var(--ink); }
+.days ol { list-style: none; display: flex; gap: 4px; margin: 0 auto; padding: 8px 12px; max-width: 1080px; overflow-x: auto; scrollbar-width: none; position: relative; }
+.days ol::-webkit-scrollbar { display: none; }
+.days li { flex: 1 0 44px; }
+.days a { display: grid; place-items: center; height: 44px; border-radius: 14px; color: #fff; text-decoration: none; font: 1.2rem "Lilita One", sans-serif; }
+.days a:hover { background: var(--asphalt); }
+.days a:focus-visible { outline-color: var(--sun); outline-offset: -3px; }
+.days a[aria-current] { background: var(--sun); color: var(--ink); }
+
+/* 馬路：小車車用 sticky 跟著捲動，看起來就像在開車 */
+.trip { position: relative; }
+.road { position: absolute; z-index: 2; inset-block: 0; left: var(--road-x); width: var(--road-w); border-inline: 4px solid var(--ink); background: repeating-linear-gradient(#ffe694 0 26px, transparent 26px 56px) center / 5px 100% no-repeat var(--asphalt); }
+.road-car { position: sticky; top: 46vh; display: block; width: 58px; height: 51px; margin-left: -10px; }
+
+.state { background: var(--band); padding: 64px 20px 72px calc(var(--road-x) + var(--road-w) + 18px); }
+.state > h2 { margin-bottom: 36px; }
+.state > h2 span { font-size: .55em; font-weight: 600; white-space: nowrap; }
+.day { max-width: 980px; }
+.day + .day { margin-top: 88px; }
+.sticker { display: block; width: 168px; margin: 0 0 8px -8px; transform: rotate(-4deg); filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff); }
+.day:nth-of-type(even) .sticker { transform: rotate(4deg); }
+.day-no { font-weight: 900; }
+.day-no .num { font-size: 2.1rem; line-height: 1; color: var(--cherry); -webkit-text-stroke: 5px #fff; paint-order: stroke fill; vertical-align: -3px; }
+.day-date { margin-left: 8px; font-weight: 600; }
+.day h3 { font-size: clamp(1.5rem, 1.15rem + 1.5vw, 2.15rem); margin: 4px 0 8px; }
+.drive { font-weight: 600; }
+.stops { list-style: none; margin: 22px 0 0; padding: 0; }
+.stops li { padding: 12px 0; border-top: 3px dotted var(--ink); }
+.stops b { font-size: 1.15rem; }
+.stops span { font-size: .92rem; }
+.eat-stay { margin: 0; padding-top: 14px; border-top: 3px dotted var(--ink); }
+.eat-stay div { display: flex; gap: 12px; margin-bottom: 6px; }
+dt { font-weight: 900; }
+dd { margin: 0; }
+.eat-stay dt { flex: none; width: 30px; height: 30px; line-height: 30px; text-align: center; border-radius: 50%; background: var(--ink); color: #fff; font-size: .95rem; }
+/* 對話框尾巴指向馬路上的小車車 */
+.tip { position: relative; margin-top: 18px; background: #fff; border-radius: 22px 22px 22px 4px; padding: 14px 18px; max-width: 36em; }
+.tip::before { content: ""; position: absolute; left: -13px; bottom: 0; border: solid transparent; border-width: 0 0 18px 16px; border-bottom-color: #fff; }
+
+/* 封路與準備 */
+.alerts dl { margin: 28px 0; display: grid; gap: 22px 48px; }
+.alerts dt { font-size: 1.15rem; }
+.prep { background: #d9f3ee; }
+.prep-grid { display: grid; gap: 40px; margin-top: 12px; }
+.prep h3, .pack legend { font-size: 1.25rem; font-weight: 900; margin: 24px 0 4px; }
+.gas { background: var(--sun); border-radius: 28px; padding: 4px 24px 24px; }
+.gas label { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 10px; font-weight: 600; }
+.gas input { width: 104px; flex: none; }
+.gas output { display: block; margin: 18px 0 8px; font-size: 1.3rem; font-weight: 900; line-height: 1.4; }
+.pack { border: 0; margin: 12px 0 0; padding: 0; min-width: 0; }
+.pack label { display: flex; align-items: center; gap: 12px; min-height: 44px; cursor: pointer; }
+.pack input { flex: none; width: 24px; height: 24px; accent-color: var(--cherry); }
+.pack :checked + span { text-decoration: line-through; }
+footer { background: var(--ink); color: #fff; text-align: center; padding: 36px 20px calc(36px + env(safe-area-inset-bottom)); }
+
+@media (min-width: 760px) {
+  :root { --road-w: 84px; }
+  .road-car { width: 104px; height: 91px; margin-left: -14px; }
+  .state { padding-left: calc(var(--road-x) + var(--road-w) + 48px); padding-block: 88px 100px; }
+  .day { display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 27vw, 300px); column-gap: 40px; }
+  .sticker { grid-column: 2; grid-row: 1 / 3; width: 100%; margin: 0; align-self: start; }
+  .day-head, .day-body { grid-column: 1; }
+  .day-head { grid-row: 1; }
+  .alerts dl, .prep-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .hero-car { animation: none; }
+  .btn { transition: none; }
+}
+@media print {
+  .days, .road, .btn, .tools, .map-scroll { display: none; }
+  .state { padding: 16px; }
+  .day { break-inside: avoid; }
+}
