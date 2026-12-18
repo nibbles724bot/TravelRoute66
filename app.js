@@ -75,7 +75,9 @@ const list = $("#day-nav");
 const pager = $("#states");
 const phone = matchMedia("(max-width: 759px)");
 let current = -1;
-function setCurrent(now) {
+let jumpTo = -1; // 程式切頁中，忽略中途的捲動事件
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+function setCurrent(now, smooth = true) {
   if (now === current) return;
   links[current]?.removeAttribute("aria-current");
   current = now;
@@ -83,12 +85,17 @@ function setCurrent(now) {
   if (!a) return;
   a.setAttribute("aria-current", "true");
   $(".lap").style.setProperty("--p", now / (DAYS.length - 1));
-  centerChip();
+  centerChip(smooth);
 }
 // 只捲動天數列本身，不動到頁面
-function centerChip() {
+function centerChip(smooth = false) {
   const a = links[current];
-  if (a) list.scrollLeft = a.offsetLeft - list.clientWidth / 2 + a.offsetWidth / 2;
+  if (a) list.scrollTo({ left: a.offsetLeft - list.clientWidth / 2 + a.offsetWidth / 2, behavior: smooth && !calm.matches ? "smooth" : "instant" });
+}
+// 跳很遠時不一路捲過去：直接換頁，新的一天從行進方向淡入
+function arrive(el, dir) {
+  if (calm.matches || !el.animate) return;
+  el.animate([{ opacity: 0, transform: `translate${phone.matches ? "X" : "Y"}(${dir * 24}px)` }, { opacity: 1, transform: "none" }], { duration: 240, easing: "cubic-bezier(.2, .7, .3, 1)" });
 }
 
 /* 桌面：整頁捲動 */
@@ -105,6 +112,10 @@ addEventListener("scroll", onPageScroll, { passive: true });
 pager.addEventListener("scroll", () => {
   if (!phone.matches || !pager.clientWidth) return;
   const now = Math.round(pager.scrollLeft / pager.clientWidth);
+  if (jumpTo >= 0) {
+    if (now !== jumpTo) return;
+    jumpTo = -1;
+  }
   if (now === current) return;
   setCurrent(now);
   history.replaceState(null, "", `#day-${now + 1}`);
@@ -128,14 +139,32 @@ function route() {
   scrollTo(0, 0);
   if (view === "plan") {
     const i = Math.min(Math.max(day ? day - 1 : current, 0), DAYS.length - 1);
-    if (!wasPlan) pager.scrollTo({ left: i * pager.clientWidth, behavior: "instant" });
-    else if (day) pager.scrollTo({ left: i * pager.clientWidth });
-    setCurrent(i);
-    centerChip();
+    const far = !wasPlan || Math.abs(i - current) > 1;
+    if (!wasPlan || day) {
+      if (wasPlan && i !== current) days[i].scrollTop = 0;
+      jumpTo = i;
+      pager.scrollTo({ left: i * pager.clientWidth, behavior: far ? "instant" : "smooth" });
+      if (Math.round(pager.scrollLeft / pager.clientWidth) === i) jumpTo = -1;
+      if (far && wasPlan) arrive(days[i], Math.sign(i - current));
+    }
+    setCurrent(i, wasPlan);
   }
   if (view === "home") showMapStart();
 }
 addEventListener("hashchange", () => { if (phone.matches) route(); });
+
+// 桌面點天數：隔壁天平滑捲動，遠的直接跳過去再淡入
+list.addEventListener("click", (e) => {
+  const a = e.target.closest("a");
+  if (!a || phone.matches) return;
+  const i = links.indexOf(a);
+  if (Math.abs(i - current) <= 1) return;
+  e.preventDefault();
+  history.pushState(null, "", a.hash);
+  days[i].scrollIntoView({ behavior: "instant" });
+  arrive(days[i], Math.sign(i - current));
+  onPageScroll();
+});
 phone.addEventListener("change", route);
 addEventListener("resize", () => {
   if (phone.matches && document.body.dataset.view === "plan") pager.scrollTo({ left: current * pager.clientWidth, behavior: "instant" });
